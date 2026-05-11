@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Q — Phase 1 timeline · TRAU</title>
+<meta name="description" content="Interactive Gantt prototype for the Project Q website build — May 13 to June 22, 2026.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --text-1:#1A1A1A;
+  --text-2:#6B6B6B;
+  --text-3:#9B9B9B;
+  --bg-1:#FFFFFF;
+  --bg-2:#F6F5F1;
+  --bg-3:#EFEDE6;
+  --bd-3:rgba(0,0,0,0.08);
+  --bd-2:rgba(0,0,0,0.18);
+  --r-md:8px;
+  --r-lg:12px;
+  --font:'Inter','-apple-system',BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg-2);color:var(--text-1);min-height:100vh;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.page{max-width:1440px;margin:0 auto;padding:48px 32px 64px}
+.page-h{margin-bottom:32px;max-width:760px}
+.brand{font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px}
+.page-t{font-size:24px;font-weight:500;margin:0 0 4px;color:var(--text-1);letter-spacing:-0.01em}
+.page-s{font-size:14px;color:var(--text-2);margin:0;line-height:1.5}
+.card{background:var(--bg-1);border:0.5px solid var(--bd-3);border-radius:var(--r-lg);padding:28px 32px}
+.g{font-family:var(--font)}
+.g-h{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:1rem;flex-wrap:wrap;gap:12px}
+.g-tb{flex:1;min-width:240px}
+.g-t{font-size:16px;font-weight:500;margin:0;color:var(--text-1)}
+.g-m{font-size:12px;color:var(--text-2);margin:2px 0 0}
+.g-tg{display:inline-flex;border:0.5px solid var(--bd-3);border-radius:var(--r-md);overflow:hidden}
+.g-tg button{font-size:12px;padding:6px 14px;border:0;background:transparent;cursor:pointer;color:var(--text-2);font-family:inherit;transition:background .1s}
+.g-tg button:hover{background:var(--bg-2)}
+.g-tg button.on{background:var(--bg-2);color:var(--text-1);font-weight:500}
+.g-grid{display:grid;grid-template-columns:180px 1fr;margin-top:.5rem;position:relative}
+.g-ax-l{padding:0 12px 10px 0;font-size:10px;color:var(--text-3);text-transform:uppercase;letter-spacing:.04em;align-self:end}
+.g-ax-r{position:relative;height:46px;border-bottom:0.5px solid var(--bd-3)}
+.g-wk{position:absolute;top:26px;transform:translateX(-50%);font-size:11px;color:var(--text-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.g-wkt{position:absolute;top:16px;width:0.5px;height:8px;background:var(--bd-2)}
+.g-td-flag{position:absolute;top:2px;transform:translateX(-50%);background:var(--text-1);color:var(--bg-1);font-size:10px;font-weight:500;padding:3px 8px;border-radius:3px;white-space:nowrap;pointer-events:none;z-index:4;font-variant-numeric:tabular-nums}
+.g-ms-l{padding:10px 12px 10px 0;font-size:10px;color:var(--text-3);text-transform:uppercase;letter-spacing:.04em;border-bottom:0.5px solid var(--bd-3);display:flex;align-items:center;min-height:42px}
+.g-ms-r{position:relative;border-bottom:0.5px solid var(--bd-3);min-height:42px}
+.g-ms{position:absolute;top:50%;cursor:pointer}
+.g-ms-d{width:12px;height:12px;background:var(--text-1);transform:translate(-50%,-50%) rotate(45deg);transition:transform .1s}
+.g-ms-d.lp{width:16px;height:16px;background:#D85A30}
+.g-ms:hover .g-ms-d{transform:translate(-50%,-50%) rotate(45deg) scale(1.2)}
+.g-ms-lb{position:absolute;top:50%;transform:translate(-50%,12px);font-size:10px;color:var(--text-2);white-space:nowrap;font-weight:500;pointer-events:none;font-variant-numeric:tabular-nums}
+.g-ms-lb.lp{color:#993C1D;font-weight:500}
+.g-rl{padding:8px 12px 8px 0;border-bottom:0.5px solid var(--bd-3);display:flex;align-items:center;justify-content:space-between;min-height:34px;gap:8px}
+.g-rl-n{font-size:13px;color:var(--text-1);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g-rl-h{font-size:11px;color:var(--text-3);font-variant-numeric:tabular-nums;flex-shrink:0}
+.g-rr{position:relative;border-bottom:0.5px solid var(--bd-3);min-height:34px}
+.g-we{position:absolute;background:var(--bg-3);opacity:.5;pointer-events:none;z-index:0;top:0;bottom:0}
+.g-td{position:absolute;border-left:1px dashed var(--text-2);pointer-events:none;z-index:1;top:0;bottom:0;opacity:.55}
+.g-b{position:absolute;top:50%;transform:translateY(-50%);height:22px;border-radius:5px;display:flex;align-items:center;padding:0 10px;font-size:11px;cursor:pointer;transition:transform .1s ease, box-shadow .1s ease;user-select:none;z-index:2}
+.g-b:hover{transform:translateY(-50%) scale(1.015);z-index:5;box-shadow:0 1px 6px rgba(0,0,0,0.08)}
+.g-b-teal{background:#E1F5EE;color:#085041;border:0.5px solid #5DCAA5}
+.g-b-coral{background:#FAECE7;color:#712B13;border:0.5px solid #F0997B}
+.g-b-gray{background:#F1EFE8;color:#444441;border:0.5px solid #B4B2A9}
+.g-b-n{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-tt{position:absolute;background:var(--bg-1);border:0.5px solid var(--bd-2);border-radius:var(--r-md);padding:14px 16px;font-size:12px;line-height:1.5;width:280px;pointer-events:none;opacity:0;transition:opacity .12s;z-index:50;box-shadow:0 4px 16px rgba(0,0,0,0.10)}
+.g-tt.on{opacity:1}
+.g-tt-t{font-weight:500;font-size:13px;margin:0 0 2px;color:var(--text-1)}
+.g-tt-s{font-size:11px;color:var(--text-2);margin:0}
+.g-tt-sec{margin-top:10px}
+.g-tt-sl{font-size:10px;color:var(--text-3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.g-tt-r{display:grid;grid-template-columns:1fr auto;gap:1px 12px;font-size:11px}
+.g-tt-rn{color:var(--text-2)}
+.g-tt-rh{color:var(--text-1);font-variant-numeric:tabular-nums}
+.g-tt-l{margin:0;padding-left:1.1em;font-size:11px;color:var(--text-2);line-height:1.55}
+.g-lg{display:flex;gap:18px;margin-top:18px;font-size:11px;color:var(--text-2);align-items:center;flex-wrap:wrap;padding-top:14px;border-top:0.5px solid var(--bd-3)}
+.g-lg-i{display:inline-flex;align-items:center;gap:6px}
+.g-lg-sw{display:inline-block;width:14px;height:8px;border-radius:2px}
+.g-lg-d{display:inline-block;width:8px;height:8px;background:#D85A30;transform:rotate(45deg)}
+.g-hint{color:var(--text-3);margin-left:auto}
+.page-f{margin-top:24px;font-size:11px;color:var(--text-3);text-align:right}
+@media (max-width:900px){
+  .page{padding:32px 20px 48px}
+  .card{padding:20px}
+  .g-grid{grid-template-columns:140px 1fr}
+}
+@media (max-width:640px){
+  .page{padding:24px 16px}
+  .card{padding:16px}
+  .g-grid{grid-template-columns:110px 1fr}
+  .g-rl-n{font-size:12px}
+  .g-tg button{padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="page-h">
+    <p class="brand">TRAU × Project Q · Internal</p>
+    <h1 class="page-t">Phase 1 timeline</h1>
+    <p class="page-s">Website build, May 13 → June 10, 2026. Eurosatory hard launch · 5-role team · Webflow.</p>
+  </div>
+
+  <div class="card">
+    <div class="g" id="g-root">
+      <div class="g-h">
+        <div class="g-tb">
+          <p class="g-t">Project Q — Phase 1 timeline</p>
+          <p class="g-m">May 13 → Jun 22 · 329 hours · 5-role team · Webflow build</p>
+        </div>
+        <div class="g-tg" role="tablist">
+          <button class="on" data-v="p" role="tab">Phases</button>
+          <button data-v="r" role="tab">Roles</button>
+        </div>
+      </div>
+      <div class="g-grid" id="g-grid"></div>
+      <div class="g-lg">
+        <span class="g-lg-i"><span class="g-lg-sw" style="background:#E1F5EE;border:0.5px solid #5DCAA5"></span>Discovery / IA</span>
+        <span class="g-lg-i"><span class="g-lg-sw" style="background:#FAECE7;border:0.5px solid #F0997B"></span>Design / Build</span>
+        <span class="g-lg-i"><span class="g-lg-sw" style="background:#F1EFE8;border:0.5px solid #B4B2A9"></span>Monitoring</span>
+        <span class="g-lg-i"><span class="g-lg-d"></span>Milestone</span>
+        <span class="g-hint">Hover for detail</span>
+      </div>
+      <div class="g-tt" id="g-tt"></div>
+    </div>
+  </div>
+
+  <p class="page-f">Prototype · v1 · May 12, 2026</p>
+</div>
+
+<script>
+(function(){
+  const START = new Date(2026, 4, 11);
+  const TODAY = new Date(2026, 4, 11);
+  const TOTAL_DAYS = 42;
+
+  let DAY_W = 12.5;
+  let currentView = 'p';
+  let resizeRaf = null;
+  let lastTimelineW = 0;
+
+  const off = iso => Math.round((new Date(iso) - START) / 86400000);
+  const dayOf = n => { const d = new Date(START); d.setDate(d.getDate()+n); return d; };
+  const isWE = n => { const dw = dayOf(n).getDay(); return dw === 0 || dw === 6; };
+  const fmtDate = iso => new Date(iso).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+
+  const phases = [
+    {id:'onb',name:'Onboarding',start:'2026-05-13',end:'2026-05-14',hours:15,color:'teal',owner:'Design Lead',roles:[['Design Lead',6],['Sr Designer',2],['Jr Designer',1],['Webflow Dev',2],['PM',4]],steps:['Kickoff call (90 min)','Decision-rights matrix','Slack + Notion + Figma setup','Access requests (GA4 / HubSpot / DNS)','Asset audit kickoff'],deliv:['Filled decision-rights matrix','Asset audit checklist','Project tracker live in Notion']},
+    {id:'res',name:'Research',start:'2026-05-13',end:'2026-05-18',hours:28,color:'teal',owner:'DL + Sr Designer',roles:[['Design Lead',10],['Sr Designer',14],['Jr Designer',4]],steps:['Brief synthesis','Competitor audit (Picogrid, Kela, Anduril, Quantum, Obsecurity)','Mood / visual reference scan','Content audit of current site','Audience-task mapping','Glossary lockdown'],deliv:['Research synthesis doc','Competitor audit grid','Mood board (Figma)','Audience-task map']},
+    {id:'site',name:'Sitemap & IA',start:'2026-05-15',end:'2026-05-19',hours:18,color:'teal',owner:'DL + Sr + Dev consult',roles:[['Design Lead',6],['Sr Designer',8],['Jr Designer',2],['Webflow Dev',2]],steps:['Sitemap validation','3 priority user flows','CMS data model (Cases + Connectors)','URL + UTM convention','SEO foundations plan'],deliv:['Sitemap v1','User flow diagrams','CMS data model spec','URL + UTM convention doc']},
+    {id:'wf',name:'Wireframes',start:'2026-05-18',end:'2026-05-24',hours:44,color:'teal',owner:'Sr + Jr (DL review)',roles:[['Design Lead',6],['Sr Designer',22],['Jr Designer',14],['Webflow Dev',2]],steps:['Component inventory','Mid-fi wireframes (7 templates × desktop + mobile)','Conversion path audit','Content density check','Webflow technical spike (Dev)'],deliv:['Wireframes (Figma)','Component inventory','Webflow feasibility memo']},
+    {id:'ad',name:'Art Direction',start:'2026-05-21',end:'2026-05-27',hours:32,color:'coral',owner:'Design Lead',roles:[['Design Lead',18],['Sr Designer',12],['Jr Designer',2]],steps:['Two AD routes within brand','Photography direction','Typography hierarchy','Iconography + diagrams','Motion vocabulary','Route selection with Leonard'],deliv:['Two AD routes (Figma)','Photography brief','Type + motion principles']},
+    {id:'ui',name:'UI Design',start:'2026-05-25',end:'2026-05-31',hours:62,color:'coral',owner:'Sr + Jr (DL review)',roles:[['Design Lead',10],['Sr Designer',28],['Jr Designer',20],['Webflow Dev',4]],steps:['Design system foundations (tokens, grid)','Component library','Page UI (7 templates × desktop + mobile)','Motion specs','Webflow build-prep consult','Internal QA'],deliv:['Figma file (design system + 7 templates)','Motion spec','Annotated handover']},
+    {id:'dev',name:'Webflow build',start:'2026-06-01',end:'2026-06-07',hours:66,color:'coral',owner:'Webflow Developer',roles:[['Design Lead',4],['Sr Designer',6],['Jr Designer',4],['Webflow Dev',50],['PM',2]],steps:['Project setup + design tokens','CMS (Cases + Connectors w/ Finsweet filter)','Template build (7 pages)','HubSpot + UTM + GA4 + Clarity','Content load (3 cases + ~20 connectors)','Performance pass (Lighthouse >= 85)'],deliv:['Webflow staging built','CMS populated','Integrations verified','UTM convention handed off']},
+    {id:'qa',name:'QA + launch',start:'2026-06-08',end:'2026-06-09',hours:14,color:'coral',owner:'Whole team',roles:[['Design Lead',2],['Sr Designer',2],['Jr Designer',1],['Webflow Dev',8],['PM',1]],steps:['Cross-browser pass','Mobile pass (iOS + Android)','Form + analytics smoke tests','Launch checklist + DNS plan','Editing guide + Loom'],deliv:['QA report','Launch checklist signed off','Editing guide (1-pager + Loom)']},
+    {id:'euro',name:'Eurosatory window',start:'2026-06-15',end:'2026-06-19',hours:11,color:'gray',owner:'DL + Dev async',roles:[['Design Lead',4],['Sr Designer',2],['Webflow Dev',4],['PM',1]],steps:['Daily 15-min monitoring','Hotfix capacity reserved (4h/day)','Slack-first triage','Daily summaries to Constantin'],deliv:['Daily summary reports','Bug log + resolution status']},
+    {id:'hand',name:'Handover',start:'2026-06-22',end:'2026-06-22',hours:9,color:'gray',owner:'Design Lead',roles:[['Design Lead',4],['Sr Designer',1],['Webflow Dev',2],['PM',2]],steps:['Post-launch review with Constantin','Eurosatory performance report','Phase 1.5 retainer conversation','Phase 2 early scoping'],deliv:['Performance report','Final handover doc','Phase 1.5 proposal']}
+  ];
+
+  const milestones = [
+    {id:'kick',name:'Kickoff',date:'2026-05-13',crit:'Project initiated, decision-rights matrix locked'},
+    {id:'m1',name:'M1',date:'2026-05-19',crit:'Sitemap + IA + CMS model approved (Constantin)'},
+    {id:'m2',name:'M2',date:'2026-05-24',crit:'Wireframes approved + Webflow feasibility validated · copy lock-in starts'},
+    {id:'m3',name:'M3',date:'2026-05-27',crit:'Art Direction route selected (Constantin + Leonard)'},
+    {id:'m4',name:'M4',date:'2026-05-31',crit:'UI design freeze — full hi-fi approved · copy locked'},
+    {id:'m5',name:'M5',date:'2026-06-07',crit:'Webflow build complete on staging, QA-ready'},
+    {id:'m6',name:'Launch',date:'2026-06-10',crit:'project-q.ai is public. Eurosatory-ready.',launch:true},
+    {id:'m7',name:'M7',date:'2026-06-22',crit:'Post-launch review + handover complete'}
+  ];
+
+  const roles = [
+    {key:'Design Lead',short:'DL',rate:130,total:82},
+    {key:'Sr Designer',short:'Sr',rate:110,total:104},
+    {key:'Jr Designer',short:'Jr',rate:75,total:51},
+    {key:'Webflow Dev',short:'Dev',rate:100,total:66},
+    {key:'PM',short:'PM',rate:80,total:26}
+  ];
+
+  const grid = document.getElementById('g-grid');
+  const tt = document.getElementById('g-tt');
+  const root = document.getElementById('g-root');
+
+  function measureTimelineWidth(){
+    // Probe: temporarily insert a single grid row with empty cells to measure right-column width.
+    const tmp = '<div></div><div id="g-probe" style="height:1px"></div>';
+    grid.innerHTML = tmp;
+    const probe = document.getElementById('g-probe');
+    const w = probe ? probe.clientWidth : 540;
+    return w;
+  }
+
+  function buildAxis(){
+    let html = '<div class="g-ax-l">Phase</div><div class="g-ax-r" id="g-ax">';
+    for(let n=0; n<=TOTAL_DAYS; n++){
+      const d = dayOf(n);
+      if(d.getDay()===1){
+        const x = n*DAY_W;
+        const lb = d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+        html += '<span class="g-wkt" style="left:'+x+'px"></span><span class="g-wk" style="left:'+x+'px">'+lb+'</span>';
+      }
+    }
+    const tOff = Math.round((TODAY - START)/86400000);
+    const tx = tOff*DAY_W + DAY_W/2;
+    html += '<div class="g-td-flag" style="left:'+tx+'px">Today · May 11</div>';
+    html += '</div>';
+    return html;
+  }
+
+  function weekendOverlay(){
+    let html = '';
+    for(let n=0; n<=TOTAL_DAYS; n++){
+      if(isWE(n)){
+        html += '<div class="g-we" style="left:'+(n*DAY_W)+'px;width:'+DAY_W+'px"></div>';
+      }
+    }
+    return html;
+  }
+
+  function todayLine(){
+    const t = Math.round((TODAY - START)/86400000);
+    const x = t*DAY_W + DAY_W/2;
+    return '<div class="g-td" style="left:'+x+'px"></div>';
+  }
+
+  function msRow(){
+    let html = '<div class="g-ms-l">Gates</div><div class="g-ms-r">';
+    html += weekendOverlay();
+    html += todayLine();
+    milestones.forEach(m=>{
+      const o = off(m.date);
+      const x = o*DAY_W + DAY_W/2;
+      const cls = m.launch ? 'g-ms-d lp' : 'g-ms-d';
+      const lbcls = m.launch ? 'g-ms-lb lp' : 'g-ms-lb';
+      html += '<div class="g-ms" data-id="'+m.id+'" data-type="ms" style="left:'+x+'px"><div class="'+cls+'"></div><span class="'+lbcls+'">'+m.name+'</span></div>';
+    });
+    html += '</div>';
+    return html;
+  }
+
+  function phaseRows(){
+    return phases.map(p=>{
+      const s = off(p.start), e = off(p.end);
+      const x = s*DAY_W;
+      const w = (e-s+1)*DAY_W;
+      return '<div class="g-rl"><span class="g-rl-n">'+p.name+'</span><span class="g-rl-h">'+p.hours+'h</span></div>'+
+        '<div class="g-rr">'+weekendOverlay()+todayLine()+
+        '<div class="g-b g-b-'+p.color+'" data-id="'+p.id+'" data-type="phase" style="left:'+x+'px;width:'+w+'px"><span class="g-b-n">'+p.name+'</span></div>'+
+        '</div>';
+    }).join('');
+  }
+
+  function roleRows(){
+    const maxH = Math.max(...roles.flatMap(r => phases.map(p => (p.roles.find(x=>x[0]===r.key)||[null,0])[1])));
+    return roles.map(r=>{
+      const bars = phases.map(p=>{
+        const rh = (p.roles.find(x=>x[0]===r.key)||[null,0])[1];
+        if(rh===0) return '';
+        const s = off(p.start), e = off(p.end);
+        const x = s*DAY_W, w=(e-s+1)*DAY_W;
+        const op = 0.35 + (rh/maxH)*0.65;
+        return '<div class="g-b g-b-'+p.color+'" data-id="'+p.id+'" data-role="'+r.key+'" data-type="role" style="left:'+x+'px;width:'+w+'px;opacity:'+op.toFixed(2)+'"><span class="g-b-n">'+rh+'h · '+p.name+'</span></div>';
+      }).join('');
+      return '<div class="g-rl"><span class="g-rl-n">'+r.key+'</span><span class="g-rl-h">'+r.total+'h</span></div>'+
+        '<div class="g-rr">'+weekendOverlay()+todayLine()+bars+'</div>';
+    }).join('');
+  }
+
+  function render(view){
+    currentView = view;
+    const tlW = measureTimelineWidth();
+    lastTimelineW = tlW;
+    DAY_W = Math.max(8, tlW / TOTAL_DAYS);
+    grid.innerHTML = buildAxis() + msRow() + (view==='r' ? roleRows() : phaseRows());
+    bindHover();
+  }
+
+  function bindHover(){
+    grid.querySelectorAll('[data-type="phase"],[data-type="ms"],[data-type="role"]').forEach(el=>{
+      el.addEventListener('mouseenter', e=>showTip(e));
+      el.addEventListener('mousemove', e=>moveTip(e));
+      el.addEventListener('mouseleave', ()=>hideTip());
+    });
+  }
+
+  function showTip(e){
+    const el = e.currentTarget;
+    const id = el.getAttribute('data-id');
+    const type = el.getAttribute('data-type');
+    let html = '';
+    if(type==='ms'){
+      const m = milestones.find(x=>x.id===id);
+      html = '<p class="g-tt-t">'+m.name+'</p>'+
+             '<p class="g-tt-s">'+fmtDate(m.date)+'</p>'+
+             '<div class="g-tt-sec"><div class="g-tt-sl">Gate criteria</div><p class="g-tt-l" style="padding:0;list-style:none">'+m.crit+'</p></div>';
+    } else if(type==='phase' || type==='role'){
+      const p = phases.find(x=>x.id===id);
+      const rolesList = p.roles.map(r=>'<span class="g-tt-rn">'+r[0]+'</span><span class="g-tt-rh">'+r[1]+'h</span>').join('');
+      html = '<p class="g-tt-t">'+p.name+'</p>'+
+             '<p class="g-tt-s">'+fmtDate(p.start)+' &rarr; '+fmtDate(p.end)+' · '+p.hours+'h · '+p.owner+'</p>'+
+             '<div class="g-tt-sec"><div class="g-tt-sl">Hours by role</div><div class="g-tt-r">'+rolesList+'</div></div>'+
+             '<div class="g-tt-sec"><div class="g-tt-sl">Key steps</div><ul class="g-tt-l">'+p.steps.map(s=>'<li>'+s+'</li>').join('')+'</ul></div>'+
+             '<div class="g-tt-sec"><div class="g-tt-sl">Deliverables</div><ul class="g-tt-l">'+p.deliv.map(d=>'<li>'+d+'</li>').join('')+'</ul></div>';
+    }
+    tt.innerHTML = html;
+    tt.classList.add('on');
+    moveTip(e);
+  }
+
+  function moveTip(e){
+    const rect = root.getBoundingClientRect();
+    const ttW = 280;
+    const ttH = tt.offsetHeight;
+    let x = e.clientX - rect.left + 14;
+    let y = e.clientY - rect.top + 14;
+    if(x + ttW > rect.width) x = e.clientX - rect.left - ttW - 14;
+    if(y + ttH > rect.height + 100) y = e.clientY - rect.top - ttH - 14;
+    if(x < 0) x = 6;
+    if(y < 0) y = 6;
+    tt.style.left = x + 'px';
+    tt.style.top = y + 'px';
+  }
+
+  function hideTip(){ tt.classList.remove('on'); }
+
+  root.querySelectorAll('.g-tg button').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      root.querySelectorAll('.g-tg button').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+      render(b.getAttribute('data-v'));
+    });
+  });
+
+  function onResize(){
+    if(resizeRaf) cancelAnimationFrame(resizeRaf);
+    resizeRaf = requestAnimationFrame(()=>{
+      // Only re-render if width actually changed meaningfully
+      const probeHTML = grid.innerHTML;
+      const tmp = '<div></div><div id="g-probe-r" style="height:1px"></div>';
+      grid.innerHTML = tmp;
+      const newW = document.getElementById('g-probe-r').clientWidth;
+      grid.innerHTML = probeHTML;
+      if(Math.abs(newW - lastTimelineW) > 4){
+        render(currentView);
+      }
+      resizeRaf = null;
+    });
+  }
+
+  window.addEventListener('resize', onResize);
+  render('p');
+})();
+</script>
+</body>
+</html>
